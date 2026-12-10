@@ -38,7 +38,7 @@ public class Swerve extends SubsystemBase {
     public boolean field_oritented = true;
     private final SwerveDriveKinematics kinematics;
 
-    public final Pigeon2 pigeon2 = new Pigeon2(Constants.PIGEON_ID, first.robot.swerve.Swerve.getBus());
+    public final Pigeon2 pigeon2 = new Pigeon2(Constants.PIGEON_ID, Constants.swerveBus);
 
     StructArrayPublisher<SwerveModuleVelocity> current_states = Util.table
     .getStructArrayTopic("Current Module States",
@@ -71,10 +71,10 @@ public class Swerve extends SubsystemBase {
 
     public Swerve() {
         kinematics = new SwerveDriveKinematics(
-                new Translation2d(constants.TRACKWIDTH / 2.0, constants.WHEELBASE / 2.0),
-                new Translation2d(constants.TRACKWIDTH / 2.0, -constants.WHEELBASE / 2.0),
-                new Translation2d(-constants.TRACKWIDTH / 2.0, constants.WHEELBASE / 2.0),
-                new Translation2d(-constants.TRACKWIDTH / 2.0, -constants.WHEELBASE / 2.0));
+                new Translation2d(Constants.TRACKWIDTH / 2.0, Constants.WHEELBASE / 2.0),
+                new Translation2d(Constants.TRACKWIDTH / 2.0, -Constants.WHEELBASE / 2.0),
+                new Translation2d(-Constants.TRACKWIDTH / 2.0, Constants.WHEELBASE / 2.0),
+                new Translation2d(-Constants.TRACKWIDTH / 2.0, -Constants.WHEELBASE / 2.0));
 
         // ShuffleboardTab tab = Shuffleboard.getTab("Drivetrain");
         for (int i = 0; i < modules.length; i++) {

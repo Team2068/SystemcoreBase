@@ -16,8 +16,8 @@ public class Swerve {
     public static class Constants {
         public static final double PI2 = 2.0 * Math.PI;
 
-        public static double TRACKWIDTH = Units.inchesToMeters(27); // 30.0 for MKi
-        public static double WHEELBASE = Units.inchesToMeters(27); // 30.0 for MKi
+        public static final double TRACKWIDTH = Units.inchesToMeters(27); // 30.0 for MKi
+        public static final double WHEELBASE = Units.inchesToMeters(27); // 30.0 for MKi
         public static double GEAR_RATIO = 8.14;
         public static double WHEEL_RADIUS = .1143;
 
@@ -41,7 +41,7 @@ public class Swerve {
         public static final int[] STEER_ID = { 9, 7, 10, 8 }; // FL, FR, BL, BR
         public static final int[] ENCODER_ID = { 13, 11, 14, 12 }; // FL, FR, BL, BR
         public static final int PIGEON_ID = 6;
-        private static CANBus swerveBus = new CANBus("Swerve");
+        public static CANBus swerveBus = new CANBus("Swerve");
 
         public Constants() {
             try {
@@ -59,10 +59,6 @@ public class Swerve {
                     rotFactor = .5;
                     break;
             }
-        }
-
-        public static CANBus getSwerveBus() {
-            return swerveBus;
         }
     }
 
