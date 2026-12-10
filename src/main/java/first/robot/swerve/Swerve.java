@@ -9,6 +9,7 @@ import static org.wpilib.units.Units.RadiansPerSecond;
 
 import java.io.IOException;
 
+import org.wpilib.math.util.Units;
 import org.wpilib.units.measure.AngularVelocity;
 
 public class Swerve {
@@ -19,8 +20,8 @@ public class Swerve {
         // BOT SWITCHING
         public boolean heliumEncoders = true;
 
-        public double TRACKWIDTH = 27; // 30.0 for MKi
-        public double WHEELBASE = 27; // 30.0 for MKi
+        public double TRACKWIDTH = Units.inchesToMeters(27); // 30.0 for MKi
+        public double WHEELBASE = Units.inchesToMeters(27); // 30.0 for MKi
         public double GEAR_RATIO = 8.14;
         public double WHEEL_RADIUS = .1143;
 
