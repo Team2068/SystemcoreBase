@@ -16,10 +16,10 @@ public class Swerve {
     public static class Constants {
         public static final double PI2 = 2.0 * Math.PI;
 
-        public static final double TRACKWIDTH = Units.inchesToMeters(27); // 30.0 for MKi
-        public static final double WHEELBASE = Units.inchesToMeters(27); // 30.0 for MKi
-        public static double GEAR_RATIO = 8.14;
-        public static double WHEEL_RADIUS = .1143;
+        public static final double TRACKWIDTH = Units.inchesToMeters(27);
+        public static final double WHEELBASE = Units.inchesToMeters(27);
+        public static final double DRIVE_GEAR_RATIO = 6.03; // MK5n R2 drive ratio
+        public static final double WHEEL_RADIUS = Units.inchesToMeters(2);
 
         // DRIVER SETTINGS
         public static int driver = 0;
@@ -27,10 +27,10 @@ public class Swerve {
         public static double rotFactor = .30;
 
         // AUTON CONSTANTS
-        public double XControllerP = 1.6878;
-        public double XControllerD = 0;
-        public double ThetaControllerP = 0;
-        public double ThetaControllerD = 0;
+        public static final double X_CONTROLLER_P = 1.6878;
+        public static final double X_CONTROLLER_D = 0;
+        public static final double THETA_CONTROLLER_P = 0;
+        public static final double THETA_CONTROLLER_D = 0;
         public RobotConfig autoConfig;
 
         // BASE CHASSIS CONFIGURATION

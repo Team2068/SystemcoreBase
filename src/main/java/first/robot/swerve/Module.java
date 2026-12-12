@@ -3,7 +3,6 @@ package first.robot.swerve;
 import static org.wpilib.units.Units.MetersPerSecond;
 
 import org.wpilib.math.util.MathUtil;
-import org.wpilib.math.util.Units;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.Voltage;
@@ -25,7 +24,6 @@ public class Module {
     double desiredAngle;
     PositionVoltage positionRequest = new PositionVoltage(0).withEnableFOC(true);
 
-    public static final double WHEEL_DIAMETER = Units.inchesToMeters(4);
     public static final double STEER_REDUCTION = 26.09;
 
     public Module(int driveID, int steerID, int encoderID) {
@@ -84,11 +82,11 @@ public class Module {
     }
 
     public double drivePosition() {
-        return drive.getPosition().getValueAsDouble() * .500 * WHEEL_DIAMETER;
+        return drive.getPosition().getValueAsDouble() * Constants.PI2 * Constants.WHEEL_RADIUS / Constants.DRIVE_GEAR_RATIO;
     }
 
     public LinearVelocity velocity() {
-        return MetersPerSecond.of(drive.getVelocity().getValueAsDouble() * Constants.PI2 * .500 * WHEEL_DIAMETER);
+        return MetersPerSecond.of(drive.getVelocity().getValueAsDouble() * Constants.PI2 * Constants.WHEEL_RADIUS / Constants.DRIVE_GEAR_RATIO);
     }
 
     public Voltage voltage(){
