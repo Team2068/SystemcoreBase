@@ -181,9 +181,9 @@ public class Swerve extends SubsystemBase {
     }
 
     public void setModuleStates(SwerveModuleVelocity[] states) {
-        SwerveDriveKinematics.desaturateWheelVelocities(states, Constants.MAX_VELOCITY);
+        states = SwerveDriveKinematics.desaturateWheelVelocities(states, Constants.MAX_VELOCITY);
         for (int i = 0; i < modules.length; i++) {
-            states[i].optimize(new Rotation2d(modules[i].angle()));
+            states[i] = states[i].optimize(new Rotation2d(modules[i].angle()));
             modules[i].set((states[i].velocity / Constants.MAX_VELOCITY) * .8,
                     states[i].angle.getRadians());
         }
