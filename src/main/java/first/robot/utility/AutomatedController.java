@@ -7,17 +7,17 @@ import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.event.EventLoop;
 import org.wpilib.tunable.Selectable;
 
+import first.robot.RobotContainer;
+
 public class AutomatedController {
     public final CommandXboxController controller;
     public final Selectable<Runnable> selector = new Selectable<Runnable>();
     public int mode = 0;
     public EventLoop eventLoop = new EventLoop();
+    private RobotContainer robotContainer;
 
-    SubsystemManager subsystemManager;
-
-    public AutomatedController(int port, SubsystemManager subsystemManager) {
-        this.subsystemManager = subsystemManager;
-
+    public AutomatedController(int port, RobotContainer robotContainer) {
+        this.robotContainer = robotContainer;
         selector.addDefault("Automated", () -> {mode = 0;});
         selector.addDefault("Manual", () -> {mode = 1;});
         selector.addDefault("Debug", () -> {mode = 2;});
@@ -29,8 +29,8 @@ public class AutomatedController {
         controller = new CommandXboxController(port);
 
         controller.rightStick()
-                .onTrue(new InstantCommand(() -> subsystemManager.chassis.field_oritented = !subsystemManager.chassis.field_oritented));
-        controller.leftStick().debounce(2).onTrue(new InstantCommand(subsystemManager.chassis::resetAngle));
+                .onTrue(new InstantCommand(() -> robotContainer.chassis.field_oritented = !robotContainer.chassis.field_oritented));
+        controller.leftStick().debounce(2).onTrue(new InstantCommand(robotContainer.chassis::resetAngle));
         configure();
     }
 
@@ -64,17 +64,17 @@ public class AutomatedController {
     }
 
     void configureAutomated() {
-        controller.view().onTrue(Util.Do(subsystemManager.chassis::resetAngle, subsystemManager.chassis));
+        controller.view().onTrue(Util.Do(robotContainer.chassis::resetAngle, robotContainer.chassis));
         controller.dpadDown().and(automated())
-                .onTrue(Util.Do(() -> subsystemManager.chassis.field_oritented = !subsystemManager.chassis.field_oritented));
+                .onTrue(Util.Do(() -> robotContainer.chassis.field_oritented = !robotContainer.chassis.field_oritented));
     }
 
     public void configureManual() {
-        controller.view().and(manual()).onTrue(Util.Do(subsystemManager.chassis::resetOdometry, subsystemManager.chassis));
+        controller.view().and(manual()).onTrue(Util.Do(robotContainer.chassis::resetOdometry, robotContainer.chassis));
     }
 
     void configureDebug() {
-        controller.view().and(debug()).onTrue(Util.Do(subsystemManager.chassis::resetOdometry, subsystemManager.chassis));
+        controller.view().and(debug()).onTrue(Util.Do(robotContainer.chassis::resetOdometry, robotContainer.chassis));
     }
 
 }

@@ -6,30 +6,30 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.math.kinematics.ChassisVelocities;
 
+import first.robot.RobotContainer;
 import first.robot.swerve.Swerve;
 import first.robot.swerve.Swerve.Constants;
-import first.robot.utility.SubsystemManager;
 
 public class DriveCommand extends Command {
-  private final SubsystemManager subsystemManager;
+  private final RobotContainer robotContainer;
   private CommandXboxController controller;
   private final DoubleSupplier x_supplier;
   private final DoubleSupplier y_supplier;
   private final DoubleSupplier rotation_supplier;
 
-  public DriveCommand(SubsystemManager subsystemManager, DoubleSupplier translationXSupplier,
+  public DriveCommand(RobotContainer robotContainer, DoubleSupplier translationXSupplier,
       DoubleSupplier translationYSupplier,
       DoubleSupplier rotationSupplier) {
-    this.subsystemManager = subsystemManager;
+    this.robotContainer = robotContainer;
     this.x_supplier = translationXSupplier;
     this.y_supplier = translationYSupplier;
     this.rotation_supplier = rotationSupplier;
 
-    addRequirements(subsystemManager.chassis);
+    addRequirements(robotContainer.chassis);
   }
 
-  public DriveCommand(SubsystemManager subsystemManager, CommandXboxController controller) {
-        this(subsystemManager, () -> -modifyAxis(controller.getLeftY()) * Swerve.Constants.MAX_VELOCITY,
+  public DriveCommand(RobotContainer robotContainer, CommandXboxController controller) {
+        this(robotContainer, () -> -modifyAxis(controller.getLeftY()) * Swerve.Constants.MAX_VELOCITY,
                 () -> -modifyAxis(controller.getLeftX()) * Swerve.Constants.MAX_VELOCITY,
                 () -> -modifyAxis(controller.getRightX()) * Swerve.Constants.MAX_ANGULAR_VELOCITY);
         this.controller = controller;
@@ -52,15 +52,15 @@ public class DriveCommand extends Command {
 
     ChassisVelocities output = new ChassisVelocities(xSpeed, ySpeed, rotationSpeed);
 
-    if (subsystemManager.chassis.field_oritented)
-      output = output.toRobotRelative(subsystemManager.chassis.rotation());
+    if (robotContainer.chassis.field_oritented)
+      output = output.toRobotRelative(robotContainer.chassis.rotation());
 
-    subsystemManager.chassis.drive(output);
+    robotContainer.chassis.drive(output);
   }
 
   @Override
   public void end(boolean interrupted) {
-    subsystemManager.chassis.stop();
+    robotContainer.chassis.stop();
   }
 
   private static double deadband(double value, double deadband) {
